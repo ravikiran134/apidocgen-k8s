@@ -1,62 +1,102 @@
-# API Documentation for `DocumentationController`
+# API Documentation
 
-This document provides comprehensive API documentation for the `DocumentationController` in the specified package. The controller is responsible for generating documentation based on Java code and file names.
+## 1. **DocumentationController**
 
-## Endpoints
+### 1.1 **Class Overview**
+`DocumentationController` is a REST controller responsible for generating documentation based on Java code and file name.
 
-- **POST /api/docs/generate**
+#### 1.1.1 **Fields**
+- `documentationService`: An instance of `DocumentationServiceInf`, which handles the actual logic of generating documentation.
 
-  - **Description**: This endpoint generates documentation for a given Java code snippet.
-  
-  - **Request Body**:
-    ```json
-    {
-      "javaCode": "<your-java-code-here>",
-      "fileName": "<your-file-name-here>"
-    }
-    ```
-    
-    - `javaCode` (string): The Java code to be documented.
-    - `fileName` (string): The name of the file associated with the Java code.
+### 1.2 **Constructor**
+The constructor initializes the `documentationService`.
 
-  - **Response**:
-    ```json
-    {
-      "fileName": "<generated-file-name>",
-      "documentation": "<generated-documentation-text>",
-      "success": true/false,
-      "errorMessage": "<error-message-if-any>"
-    }
-    ```
-
-- **Status Codes**
-  - **200 OK**: The documentation was generated successfully.
-  - **500 Internal Server Error**: An error occurred during the documentation generation process.
-
-## Example Usage
-
-### Request
-
-```bash
-POST /api/docs/generate
-
-{
-  "javaCode": "public class HelloWorld {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, World!\");\n    }\n}",
-  "fileName": "HelloWorld.java"
+```java
+public DocumentationController(DocumentationServiceInf documentationService) {
+    this.documentationService = documentationService;
 }
 ```
 
-### Response
+#### 1.2.1 **Parameters**
+- `documentationService`: A service interface for document generation logic.
 
+### 1.3 **Endpoints**
+
+#### 1.3.1 **`/api/docs/generate`**
+##### **Description**:
+Endpoint to generate documentation based on the provided Java code and file name.
+
+##### **Method**: POST
+
+##### **Parameters**
+
+- **Java Code (Required)**: The Java code snippet for which documentation is required.
+  - Type: String
+  - Format: [Java source code]
+
+- **File Name (Required)**: The name of the file to be used in the generated documentation.
+  - Type: String
+  - Format: [Valid filename with extension, e.g., "Example.java"]
+
+##### **Request Body Example**:
 ```json
 {
-  "fileName": "HelloWorld.md",
-  "documentation": "# HelloWorld\nThis is a simple example of a Java class that prints \"Hello, World!\" to the console.",
-  "success": true,
-  "errorMessage": ""
+    "javaCode": "// Your Java code here",
+    "fileName": "Example.java"
 }
 ```
 
----
+##### **Response**
+- **HTTP Status Code**: `200 OK` (OK)
+- **Body**:
+  ```json
+  {
+      "fileName": "Example.java",
+      "documentation": "Generated documentation content",
+      "success": true,
+      "errorMessage": ""
+  }
+  ```
 
-For any further details or assistance with using this API, please refer to the provided examples and ensure you have the necessary dependencies in place.
+#### 1.3.2 **Response Types**
+
+- **DocumentationResponse**: An object containing the generated documentation.
+  - `fileName`: The name of the file used in the documentation.
+  - `documentation`: The actual content of the generated documentation.
+  - `success`: A boolean indicating whether the operation was successful.
+  - `errorMessage`: An error message if the operation failed.
+
+## 2. **DTOs**
+
+### 2.1 **DocumentationRequest**
+#### 2.1.1 **Fields**
+- **javaCode**: The Java code snippet for which documentation is required.
+  - Type: String
+  - Format: [Java source code]
+
+- **fileName**: The name of the file to be used in the generated documentation.
+  - Type: String
+  - Format: [Valid filename with extension, e.g., "Example.java"]
+
+#### 2.1.2 **Usage**
+This DTO is used as a request body for the `/api/docs/generate` endpoint.
+
+### 2.2 **DocumentationResponse**
+#### 2.2.1 **Fields**
+- **fileName**: The name of the file used in the documentation.
+  - Type: String
+  - Format: [Valid filename with extension, e.g., "Example.java"]
+
+- **documentation**: The actual content of the generated documentation.
+  - Type: String
+
+- **success**: A boolean indicating whether the operation was successful.
+  - Type: Boolean
+
+- **errorMessage**: An error message if the operation failed.
+  - Type: String
+
+#### 2.2.2 **Usage**
+This DTO is returned as a response in the `/api/docs/generate` endpoint.
+
+# End of Documentation

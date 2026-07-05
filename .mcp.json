@@ -1,0 +1,1 @@
+{ "mcpServers": { "apidocgen": { "command": "python", "args": ["F:/api-doc-generator-springboot/mcp-server/server.py"] } } }
